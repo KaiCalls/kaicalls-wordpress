@@ -3,7 +3,7 @@
  * Plugin Name:       KaiCalls AI Intake
  * Plugin URI:        https://www.kaicalls.com/integrations/wordpress
  * Description:       Connects your WordPress site to KaiCalls to capture leads from your forms automatically.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            KaiCalls
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'KAICALLS_AI_INTAKE_VERSION', '1.0.0' );
+define( 'KAICALLS_AI_INTAKE_VERSION', '1.1.0' );
 define( 'KAICALLS_AI_INTAKE_API_URL', 'https://www.kaicalls.com' );
 define( 'KAICALLS_AI_INTAKE_OPTIONS_GROUP', 'kaicalls_ai_intake_options' );
 define( 'KAICALLS_AI_INTAKE_OPTION_NAME', 'kaicalls_ai_intake_api_details' );

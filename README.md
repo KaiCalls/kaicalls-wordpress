@@ -40,7 +40,7 @@ Keys are generated in the KaiCalls dashboard under the WordPress Integration are
 Download the approved package from WordPress.org:
 
 ```text
-https://downloads.wordpress.org/plugin/kaicalls-ai-intake.1.0.0.zip
+https://downloads.wordpress.org/plugin/kaicalls-ai-intake.1.1.0.zip
 ```
 
 Then upload it in WordPress under **Plugins -> Add New Plugin -> Upload Plugin**.

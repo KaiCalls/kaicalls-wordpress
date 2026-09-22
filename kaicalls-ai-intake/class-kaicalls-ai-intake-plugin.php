@@ -27,6 +27,7 @@ class Kaicalls_AI_Intake_Plugin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_scripts' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_scripts' ) );
 		add_action( 'wp_ajax_kaicalls_ai_intake_fetch_widget_data', array( $this, 'handle_widget_data_request' ) );
+		add_action( 'wp_head', array( $this, 'inject_agent_meta_and_dni' ) );
 	}
 
 	/**
@@ -240,6 +241,25 @@ class Kaicalls_AI_Intake_Plugin {
 	}
 
 	/**
+	 * Inject A2A protocol discovery links and DNI tracking script into wp_head.
+	 */
+	public function inject_agent_meta_and_dni() {
+		$options    = $this->get_api_options();
+		$public_key = isset( $options['public_key'] ) ? $options['public_key'] : '';
+
+		// A2A Agent Card & Intake endpoints for visiting AI agents
+		$a2a_url = trailingslashit( KAICALLS_AI_INTAKE_API_URL ) . 'api/widget/a2a';
+		echo '<link rel="agent-intake" href="' . esc_url( $a2a_url ) . '">' . "\n";
+		echo '<link rel="agent-card" href="' . esc_url( $a2a_url ) . '">' . "\n";
+
+		// If public key is configured, inject dynamic number insertion & agentic form bridge script
+		if ( ! empty( $public_key ) ) {
+			$dni_url = trailingslashit( KAICALLS_AI_INTAKE_API_URL ) . 'dni.js';
+			echo '<script src="' . esc_url( $dni_url ) . '" data-public-key="' . esc_attr( $public_key ) . '" async defer></script>' . "\n";
+		}
+	}
+
+	/**
 	 * Render the public lead intake form.
 	 *
 	 * @return string
@@ -247,23 +267,23 @@ class Kaicalls_AI_Intake_Plugin {
 	public function render_intake_form() {
 		ob_start();
 		?>
-		<form id="kaicalls-ai-intake-form" class="kaicalls-ai-intake-form">
+		<form id="kaicalls-ai-intake-form" class="kaicalls-ai-intake-form" data-kai-agent="true">
 			<?php wp_nonce_field( 'kaicalls_ai_intake_form_nonce', 'kaicalls_ai_intake_nonce' ); ?>
 			<div class="form-group">
 				<label for="kaicalls_ai_intake_name"><?php echo esc_html__( 'Name', 'kaicalls-ai-intake' ); ?> *</label>
-				<input type="text" id="kaicalls_ai_intake_name" name="name" required>
+				<input type="text" id="kaicalls_ai_intake_name" name="name" data-kai-field="name" required>
 			</div>
 			<div class="form-group">
 				<label for="kaicalls_ai_intake_email"><?php echo esc_html__( 'Email', 'kaicalls-ai-intake' ); ?> *</label>
-				<input type="email" id="kaicalls_ai_intake_email" name="email" required>
+				<input type="email" id="kaicalls_ai_intake_email" name="email" data-kai-field="email" required>
 			</div>
 			<div class="form-group">
 				<label for="kaicalls_ai_intake_phone"><?php echo esc_html__( 'Phone', 'kaicalls-ai-intake' ); ?></label>
-				<input type="tel" id="kaicalls_ai_intake_phone" name="phone">
+				<input type="tel" id="kaicalls_ai_intake_phone" name="phone" data-kai-field="phone">
 			</div>
 			<div class="form-group">
 				<label for="kaicalls_ai_intake_message"><?php echo esc_html__( 'Message', 'kaicalls-ai-intake' ); ?> *</label>
-				<textarea id="kaicalls_ai_intake_message" name="message" rows="4" required></textarea>
+				<textarea id="kaicalls_ai_intake_message" name="message" rows="4" data-kai-field="message" required></textarea>
 			</div>
 			<button type="submit" class="kaicalls-ai-intake-submit-btn"><?php echo esc_html__( 'Submit', 'kaicalls-ai-intake' ); ?></button>
 			<div id="kaicalls-ai-intake-form-message" class="kaicalls-ai-intake-form-message"></div>
