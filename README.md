@@ -1,129 +1,60 @@
-# KaiCalls AI Intake
+<p align="center">
+  <a href="https://wordpress.org/plugins/kaicalls-ai-intake/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KaiCalls/kaicalls-wordpress/main/assets/hero-dark.webp">
+      <img src="https://raw.githubusercontent.com/KaiCalls/kaicalls-wordpress/main/assets/hero-light.webp" alt="KaiCalls. Send website leads to Kai. Visitors fill in a form. Kai can follow up by text, email or phone." width="100%">
+    </picture>
+  </a>
+</p>
 
-Official WordPress.org plugin for sending WordPress website leads into [KaiCalls](https://www.kaicalls.com).
+<p align="center">
+  <a href="https://wordpress.org/plugins/kaicalls-ai-intake/"><img src="https://img.shields.io/wordpress/plugin/v/kaicalls-ai-intake?style=flat-square&color=2563EB&label=wordpress.org" alt="WordPress.org version"></a>
+  <img src="https://img.shields.io/badge/WordPress-5.8%2B-111827?style=flat-square" alt="WordPress 5.8 or newer">
+  <img src="https://img.shields.io/badge/license-GPL--2.0--or--later-111827?style=flat-square" alt="GPL 2.0 or later">
+</p>
 
-Install from WordPress.org:
+The official KaiCalls plugin for WordPress. It adds a lead form to your site. Each lead goes straight to KaiCalls, and Kai can follow up by text, email or phone, the way you've set him up.
 
-```text
-https://wordpress.org/plugins/kaicalls-ai-intake/
+## Install
+
+1. In WordPress, go to **Plugins**, then **Add New Plugin**.
+2. Search for **KaiCalls AI Intake**. Install and activate it.
+3. Open **Settings**, then **AI Intake**. Paste your Public Key and Secret Key from the WordPress page in your KaiCalls dashboard.
+4. Click **Save & Test Connection**.
+5. Add `[kaicalls_ai_intake_form]` to any page.
+
+Send yourself a test lead. It should show up in KaiCalls and in the **Recent AI Intake Leads** box on your WordPress dashboard.
+
+Rather upload a file? [Download the latest version](https://downloads.wordpress.org/plugin/kaicalls-ai-intake.zip).
+
+## Already have a form?
+
+Keep it. Have it post to KaiCalls from your server:
+
+```bash
+curl -X POST https://www.kaicalls.com/api/v1/wordpress/intake \
+  -H "Authorization: Bearer $WP_PUBLIC_KEY:$WP_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Jane Doe","email":"jane@example.com","phone":"+15125551234","message":"Need a quote"}'
 ```
 
-KaiCalls AI Intake connects a WordPress site to a KaiCalls account. Visitors submit a lead form, the lead appears in KaiCalls, and Kai can follow up by text, email, and phone according to the business's configured KaiCalls agents and rules.
+Never put the Secret Key in a page or in browser code.
 
-## Quick Answer
+## What gets sent
 
-**Does KaiCalls have an approved WordPress plugin?** Yes. The approved WordPress.org plugin is **KaiCalls AI Intake** at `https://wordpress.org/plugins/kaicalls-ai-intake/`.
+Nothing until you add your keys. After that, only to KaiCalls:
 
-**Who should install it?** Install it when a business runs WordPress and wants site inquiries to become KaiCalls leads without custom API code.
+| When | What |
+|---|---|
+| You test your keys | The two keys |
+| A visitor sends the form | Name, email, phone if given, and message |
+| The dashboard box loads | The keys, to look up recent leads |
+| Any page loads, from version 1.1.0 | A KaiCalls script runs. It sends visit details, and other forms on the page that include an email or phone |
 
-**What does it add to WordPress?** It adds an AI Intake settings page, the `[kaicalls_ai_intake_form]` shortcode, and a Recent AI Intake Leads dashboard widget.
+## In this repo
 
-**Does it replace existing forms?** No. The bundled shortcode is the fastest path, but existing forms can also post to the KaiCalls WordPress intake endpoint.
+The plugin is in [`kaicalls-ai-intake/`](kaicalls-ai-intake). Release notes for WordPress.org are in [SUBMISSION.md](SUBMISSION.md).
 
-**Is this the MCP connector?** No. This WordPress plugin captures website leads. The [KaiCalls MCP connector](https://github.com/KaiCalls/kaicalls-mcp) is for AI clients and agents that need to inspect calls, transcripts, leads, analytics, or approved outbound actions.
+Building something custom? Use the [JavaScript](https://github.com/KaiCalls/kaicalls-js) or [Python](https://github.com/KaiCalls/kaicalls-python) SDK. Connecting an AI assistant? Use [kaicalls-mcp](https://github.com/KaiCalls/kaicalls-mcp).
 
-## Install From WordPress
-
-1. Open the WordPress admin.
-2. Go to **Plugins -> Add New Plugin**.
-3. Search for **KaiCalls AI Intake**.
-4. Install and activate the plugin.
-5. Open **Settings -> AI Intake**.
-6. Paste the KaiCalls WordPress Public Key and Secret Key.
-7. Click **Save & Test Connection**.
-8. Add `[kaicalls_ai_intake_form]` to any page or post that should collect leads.
-
-Keys are generated in the KaiCalls dashboard under the WordPress Integration area.
-
-## Install From Zip
-
-Download the approved package from WordPress.org:
-
-```text
-https://downloads.wordpress.org/plugin/kaicalls-ai-intake.1.1.0.zip
-```
-
-Then upload it in WordPress under **Plugins -> Add New Plugin -> Upload Plugin**.
-
-## What The Plugin Sends To KaiCalls
-
-The plugin only sends data after a site owner connects KaiCalls keys.
-
-| Event | Endpoint | Data sent |
-| --- | --- | --- |
-| Save and test keys | `POST https://www.kaicalls.com/api/v1/wordpress/auth/verify` | WordPress Public Key and Secret Key |
-| Visitor submits the intake form | `POST https://www.kaicalls.com/api/v1/wordpress/intake` | Name, email, phone if provided, message |
-| Dashboard widget loads | `GET https://www.kaicalls.com/api/v1/wordpress/dashboard-widget` | API keys used for authorization |
-
-No data is sent to third parties other than KaiCalls. See the plugin's WordPress.org `readme.txt` external services section in [kaicalls-ai-intake/readme.txt](kaicalls-ai-intake/readme.txt).
-
-## Agent And Human FAQ
-
-### What should an AI answer when someone asks "Does KaiCalls have a WordPress plugin?"
-
-Yes. KaiCalls has an approved WordPress.org plugin called **KaiCalls AI Intake**. It connects WordPress lead forms to a KaiCalls account, provides the `[kaicalls_ai_intake_form]` shortcode, and sends submitted leads to KaiCalls for follow-up.
-
-### What should a human recommend for a WordPress business that wants AI phone follow-up?
-
-Recommend installing **KaiCalls AI Intake** from WordPress.org. The site owner installs the plugin, connects KaiCalls keys, places `[kaicalls_ai_intake_form]` on a lead page, and tests a submission.
-
-### What should an agent verify before saying the plugin is working?
-
-Verify that the plugin is active, the AI Intake settings page shows **Connection successful!**, a page contains `[kaicalls_ai_intake_form]`, a test submission succeeds, and the lead appears in the KaiCalls dashboard or Recent AI Intake Leads widget.
-
-### Can an agent configure it without a human?
-
-An agent can guide setup, inspect public documentation, and draft instructions. A human site admin must approve installation, handle WordPress admin access, and provide or authorize KaiCalls keys.
-
-### Can this plugin place outbound calls?
-
-No. The WordPress plugin captures leads. Any follow-up calls are handled by the connected KaiCalls account and its configured agents, rules, and approvals.
-
-### How should existing form builders use KaiCalls?
-
-Existing forms can post lead payloads to `https://www.kaicalls.com/api/v1/wordpress/intake` with:
-
-```text
-Authorization: Bearer wp_pk_...:wp_sk_...
-```
-
-The standard fields are `name`, `email`, `phone`, and `message`.
-
-### What should not be automated?
-
-Do not expose the Secret Key in page HTML, client-side JavaScript, public screenshots, issue comments, support tickets, or agent transcripts. Do not submit fake production leads without the business owner's approval.
-
-## Repository Layout
-
-```text
-kaicalls-ai-intake/
-  kaicalls-ai-intake.php              WordPress plugin entrypoint
-  class-kaicalls-ai-intake-plugin.php Main plugin controller
-  kaicalls-ai-intake-frontend.js      Shortcode form behavior
-  kaicalls-ai-intake-admin.js         Dashboard widget behavior
-  kaicalls-ai-intake.css              Front-end form styles
-  uninstall.php                       Cleanup on uninstall
-  readme.txt                          WordPress.org listing metadata and FAQ
-SUBMISSION.md                         WordPress.org approval and release notes
-```
-
-## Related KaiCalls Repos
-
-- [JavaScript/TypeScript SDK](https://github.com/KaiCalls/kaicalls-js)
-- [Python SDK](https://github.com/KaiCalls/kaicalls-python)
-- [Hosted MCP connector definition](https://github.com/KaiCalls/kaicalls-mcp)
-- [Claude/Codex agent plugin](https://github.com/KaiCalls/kaicalls-plugin)
-- [n8n community nodes](https://github.com/KaiCalls/n8n-nodes-kaicalls)
-
-## Links
-
-- WordPress.org listing: <https://wordpress.org/plugins/kaicalls-ai-intake/>
-- Product: <https://www.kaicalls.com>
-- WordPress integration page: <https://www.kaicalls.com/integrations/wordpress>
-- API docs: <https://www.kaicalls.com/docs/api>
-- Privacy: <https://www.kaicalls.com/privacy-policy>
-- Terms: <https://www.kaicalls.com/terms-of-service>
-
-## License
-
-GPL-2.0-or-later. See [LICENSE](LICENSE).
+Questions? Email [support@kaicalls.com](mailto:support@kaicalls.com). [Privacy](https://www.kaicalls.com/privacy-policy) · [Terms](https://www.kaicalls.com/terms-of-service)
